@@ -1,6 +1,8 @@
 import { useState,useEffect } from "react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useParams,useNavigate } from "react-router-dom"
 import { supabase } from "../supabase";
+import { useCartContext } from "../context/CartContext";
+import { useAuthContext } from "../context/AuthContext";
 
 const ProductDetails = () => {
     const {id} = useParams();
@@ -8,7 +10,18 @@ const ProductDetails = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const outOfStock = product?.stock_quantity <= 0;
+    const {addToCart,decreaseQuantity,totalItems,cartItems} = useCartContext();
+    const {user} = useAuthContext();
+    const navigate = useNavigate()
+    const itemInCart = cartItems.find((item)=>item.id === product?.id)
 
+    const handleaddCart = (product)=>{
+        if(!user){
+            navigate("/signup")
+        }else{
+            addToCart(product)
+        }
+    }
     useEffect(()=>{
 
         async function fetchingSingleProduct() {
@@ -83,13 +96,13 @@ const ProductDetails = () => {
         {
             !loading && !error && product && <div className="min-h-screen w-full bg-softWhite text-charcoalBlack py-6 px-4">
                 
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto ">
+                <div className="bg-white min-h-120 rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto sm:flex">
                     {/*PRODUCT IMAGE */}
-                <div className="bg-slate-100 aspect-square md:h-full">
+                <div className="bg-slate-100 aspect-square sm:w-1/2">
                     <img src={product.image_url} alt={product.name} className="w-full h-full object-cover " />
                 </div>
                     {/* PRODUCT INFO */}
-                <div className="flex flex-col justify-between gap-3 p-6 ">
+                <div className="flex flex-col justify-between  p-6 w-3/4">
                     {/* NAME */}
                    <div className="flex flex-col gap-3">
                         <div className="flex justify-between">
@@ -99,7 +112,7 @@ const ProductDetails = () => {
                      
                     {/* DESCRIPTION */}
                     <div className="">
-                        <p className="font-semibold text-md uppercase text-vibrantOrange">Descripton:</p>
+                        <p className="font-semibold text-md  text-vibrantOrange">Descripton:</p>
                         <span className="font-normal">{product.description}</span>
                     </div>
                     {/* IN STOCK */}
@@ -114,12 +127,22 @@ const ProductDetails = () => {
                     </div>
                    </div>
                   <div className="flex flex-col">
-                      <div className="flex justify-around items-center">
-                        <span className="font-bold text-3xl border border-black px-3">-</span> <span className="border border-black px-3 ">In cart</span> <span className="font-bold text-3xl border border-black px-3">+</span>
+                      <div className="flex justify-center  items-center gap-5 ">
+
+                         <span className="border border-black px-3 flex-center gap-3  rounded-xl p-2 w-1/2 text-lg"><span className="text-xl">{itemInCart ? itemInCart.quantity:0}</span>in cart</span>
+
                     </div>
                     {/* CART BUTTON */}
-                    <button className={outOfStock  ? "bg-red-500 cart-btn":"cart-btn"}
+                    { itemInCart && <button
+                    onClick={()=>decreaseQuantity(product.id)}
+                    className="cart-btn bg-red-500"
+                    >Remove 1 from cart</button>}
+                    <button
+                    onClick={()=>handleaddCart(product)}
+                    className={outOfStock  ? "bg-red-500 cart-btn":"cart-btn"}
                     disabled={outOfStock }>{outOfStock ?"Out of stock":"Add to cart"}</button>
+
+
                   </div>
                 </div>
             </div>

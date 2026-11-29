@@ -4,6 +4,9 @@ import NavBar from "./components/NavBar"
 import ProductDetails from "./components/ProductDetails"
 import SignUp from "./components/SignUp"
 import LogIn from "./components/LogIn"
+import Cart from "./pages/Cart"
+import CheckOut from "./pages/CheckOut"
+import Orders from "./pages/Orders.jsx"
 const MainLayOut = ()=>{
   return(
     <>
@@ -30,6 +33,9 @@ function App() {
         <Route element={<MainLayOut/>}>
         <Route path="/" element={<Home/>}/>
         <Route path="/product/:id" element={<ProductDetails/>}/>
+        <Route path="/cart" element={<Cart/>}/>
+        <Route path="/checkout" element={<CheckOut/>}/>
+        <Route path="/orders" element={<Orders/>}/>
         </Route>
 
 

@@ -50,7 +50,7 @@ const Home = () => {
                <div className="flex gap-3">
                  {categories && categories.map((category)=>{
                   return  <button
-                    onClick={()=>setSelectedCategory(category)}
+                    onClick={()=>setSelectedCategory(category) }
                     key={category}
                     className={selectedCategory === category ? "active-pills":"category-pills"}>
                         {category}
@@ -86,6 +86,10 @@ const Home = () => {
                     ))}
                 </div>
             )}
+            {error && <div className="flex-center gap-4">
+                 <h2 className="text-3xl text-red-500">{error}</h2>
+                <button onClick={fetchProducts} className="bg-black text-white p-1.5 rounded-xl transition duration-300 hover:scale-110">Retry</button>
+            </div> }
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-2">
                 {!loading && !error &&  filteredProducts.map((product) => {
                     return <ProductCard product={product} key={product.id} />
