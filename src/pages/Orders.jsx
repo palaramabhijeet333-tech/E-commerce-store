@@ -7,7 +7,8 @@ const Orders = () => {
 
   const [error, setError] = useState(null);
   const [orders, setOrders] = useState([]);
-  const { user,loading:authLoading,setLoading } = useAuthContext()
+  const [loading,setLoading] = useState(true)
+  const { user,loading:authLoading } = useAuthContext()
 
   useEffect(() => {
     async function FetchOrders() {
@@ -28,7 +29,7 @@ const Orders = () => {
     FetchOrders()
   }, [user])
 
-  if (loading) return <div className="min-h-screen bg-softWhite p-8 text-center">Loading your orders...</div>
+  if (authLoading) return <div className="min-h-screen bg-softWhite p-8 text-center">Loading your orders...</div>
   return (
     <div className="min-h-screen bg-softWhite text-charcoalBlack py-8 px-4">
       {/* CONTAINER */}

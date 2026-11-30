@@ -7,11 +7,14 @@ import LogIn from "./components/LogIn"
 import Cart from "./pages/Cart"
 import CheckOut from "./pages/CheckOut"
 import Orders from "./pages/Orders.jsx"
+import Admin from "./pages/Admin.jsx"
+import AdminRoute from "./components/AdminRoute.jsx"
+
 const MainLayOut = ()=>{
   return(
     <>
       <NavBar/>
-      <main className="pt-16">
+      <main className="pt-17">
         <Outlet/>
       </main>
     </>
@@ -36,6 +39,7 @@ function App() {
         <Route path="/cart" element={<Cart/>}/>
         <Route path="/checkout" element={<CheckOut/>}/>
         <Route path="/orders" element={<Orders/>}/>
+        <Route path="/admin" element={<AdminRoute><Admin/></AdminRoute>}/>
         </Route>
 
 

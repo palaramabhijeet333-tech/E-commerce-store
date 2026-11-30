@@ -1,7 +1,7 @@
 import { Link,useNavigate,useSearchParams } from "react-router-dom"
 import { useState,useEffect } from "react";
 import { useAuthContext } from "../context/AuthContext";
-
+import logo from '../assets/image_81163cac-removebg-preview.png'
 const NavBar = () => {
     const [searchParams] = useSearchParams();
     const [searchQuery, setSearchQuery] = useState(searchParams.get("search" )|| "");
@@ -28,9 +28,12 @@ const NavBar = () => {
 
   return (
     <nav className="fixed z-50 h-16 w-full inset-x-0 top-0  bg-white flex justify-around items-center shadow-md">
-        <Link to={"/"} className="text-3xl font-bold text-vibrantOrange">
-        Logo
+        <Link to={"/"} className="text-3xl font-bold text-vibrantOrange ">
+        <img src={logo} alt={logo} className="w-16 h-16 object-cover" />
         </Link>
+        <div className="">
+             <p className="font-bold text-lg flex gap-1"><span className="text-vibrantOrange">Hello</span>{profile?.full_name || user?.email }</p>
+        </div>
         <form onSubmit={handleSearch} className="  rounded-xl w-1/2  flex">
             <input type="text" 
             className="w-full p-2 border border-black  rounded-l-2xl"
@@ -49,18 +52,18 @@ const NavBar = () => {
                     <div className="flex gap-3 items-center">
                         {
                             isAdmin && (
-                                <Link to="/admin" className="">Admin</Link>
+                                <Link to="/admin" className="font-bold text-lg bg-green-500 p-1 rounded-lg text-white">Admin</Link>
                             )
                         }
-                        <p className="font-bold text-lg">Hi,{profile?.full_name || user.email }</p>
-                        <button className="bg-black text-white rounded-xl p-2" onClick={handleSignOut}>Logout</button>
+                       
+                        <button className="bg-red-600 text-white rounded-xl p-1.5" onClick={handleSignOut}>Logout</button>
                     </div>
                 ) :<Link to={"/signup"} className="bg-black text-white rounded-xl p-2">
                 Login/Signup
             </Link>
             )}
 
-            <Link to={"/cart"} className="bg-gray-600 rounded-full p-2">
+            <Link to={"/cart"} className="bg-black rounded-full p-2">
                 🛒
             </Link>
         </div>

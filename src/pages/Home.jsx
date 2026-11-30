@@ -71,7 +71,7 @@ const Home = () => {
             </div>
             <div className="text-center">
                 <h1 className="font-bold text-3xl tracking-tight">Online <span className="text-vibrantOrange">Store</span></h1>
-                <p className="text-slate-600">Browse our latest collections</p>
+                <p className="text-slate-600 pb-4">Browse our latest collections</p>
             </div>
             {/* Loading Skeleton */}
             {loading && (

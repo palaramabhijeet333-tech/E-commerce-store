@@ -28,6 +28,9 @@
   .sign-btn{
     @apply bg-black p-2 rounded-xl w-full font-semibold text-xl
   }
+  .tab-btn{
+    @apply px-4 py-2 rounded-xl font-semibold transition-colors
+  }
 }
 
 @layer base{

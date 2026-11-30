@@ -94,7 +94,7 @@ const ProductDetails = () => {
         }
 
         {
-            !loading && !error && product && <div className="min-h-screen w-full bg-softWhite text-charcoalBlack py-6 px-4">
+            !loading && !error && product && <div className="min-h-screen  bg-softWhite text-charcoalBlack  px-4 py-8">
                 
                 <div className="bg-white min-h-120 rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto sm:flex">
                     {/*PRODUCT IMAGE */}
